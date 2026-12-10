@@ -1,0 +1,16 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export_presets.cfg
+export_credentials.cfg
+.import/
+*.tmp
+
+# Builds
+/build/
+/exports/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/apex_predator.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_body"]
+radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.25, 0.05, 0.12, 1)
+emission_enabled = true
+emission = Color(0.25, 0.05, 0.12, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_body"]
+material = SubResource("Mat_body")
+radius = 0.5
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_eye"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = SubResource("Mat_eye")
+radius = 0.08
+height = 0.16
+
+[node name="ApexPredator" type="CharacterBody3D" groups=["creatures"]]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+size = 8.0
+speed = 4.5
+evo_value = 0
+score_value = 500
+max_health = 400.0
+contact_damage = 30.0
+detection_range = 30.0
+acceleration = 2.0
+turn_speed = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Placeholder" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.7, 0, 0, 0, 0.6, 0, 0, 0, 1.6, 0, 0, 0)
+mesh = SubResource("SphereMesh_body")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.12, -0.61)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.12, -0.61)
+mesh = SubResource("SphereMesh_eye")

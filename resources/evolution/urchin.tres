@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EvolutionStage" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/evolution_stage.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/evolution/leviathan_urchin.tres" id="2_next"]
+[ext_resource type="PackedScene" path="res://models/player/urchin.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Urchin"
+stage_number = 2
+model_scene = ExtResource("3_model")
+size = 2.0
+speed = 5.0
+max_health = 180.0
+evo_points_to_evolve = 250
+placeholder_color = Color(0.6, 0.35, 0.85, 1)
+placeholder_stretch = Vector3(1, 1, 1)
+diet_lean = -1.0
+ability = 2
+next_stages = Array[ExtResource("1_script")]([ExtResource("2_next")])

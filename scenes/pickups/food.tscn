@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/food.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_food"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_food"]
+albedo_color = Color(0.8, 1, 0.6, 1)
+emission_enabled = true
+emission = Color(0.6, 1, 0.4, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_food"]
+material = SubResource("Mat_food")
+radius = 0.35
+height = 0.7
+radial_segments = 12
+rings = 6
+
+[node name="Food" type="Area3D" groups=["food"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_food")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_food")

@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/world/spawner.gd" id="3_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/food.tscn" id="4_food"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/prey.tscn" id="5_prey"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/predator.tscn" id="6_predator"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/healing_kelp.tscn" id="7_kelp"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/apex_predator.tscn" id="8_boss"]
+
+[sub_resource type="Environment" id="Environment_water"]
+background_mode = 1
+background_color = Color(0.02, 0.12, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.55, 0.7, 1)
+ambient_light_energy = 0.6
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.05, 0.25, 0.35, 1)
+fog_density = 0.03
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="Mat_sand"]
+albedo_color = Color(0.76, 0.7, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("Mat_sand")
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_x"]
+size = Vector3(1, 80, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_z"]
+size = Vector3(100, 80, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ceiling"]
+size = Vector3(100, 1, 100)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_water")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 20, 0)
+light_color = Color(0.7, 0.9, 1, 1)
+shadow_enabled = true
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="Seafloor" type="StaticBody3D" parent="Arena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Seafloor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Seafloor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Bounds" type="StaticBody3D" parent="Arena"]
+
+[node name="WallEast" type="CollisionShape3D" parent="Arena/Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 20, 0)
+shape = SubResource("BoxShape3D_wall_x")
+
+[node name="WallWest" type="CollisionShape3D" parent="Arena/Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.5, 20, 0)
+shape = SubResource("BoxShape3D_wall_x")
+
+[node name="WallNorth" type="CollisionShape3D" parent="Arena/Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, -50.5)
+shape = SubResource("BoxShape3D_wall_z")
+
+[node name="WallSouth" type="CollisionShape3D" parent="Arena/Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 50.5)
+shape = SubResource("BoxShape3D_wall_z")
+
+[node name="Ceiling" type="CollisionShape3D" parent="Arena/Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.5, 0)
+shape = SubResource("BoxShape3D_ceiling")
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("3_spawner")
+food_scene = ExtResource("4_food")
+prey_scene = ExtResource("5_prey")
+predator_scene = ExtResource("6_predator")
+kelp_scene = ExtResource("7_kelp")
+boss_scene = ExtResource("8_boss")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
